@@ -83,7 +83,7 @@ export default function Onboarding3() {
         </View>
         <TouchableOpacity
           style={styles.nextBtn}
-          onPress={() => {}}
+          onPress={() => router.push('/(onboarding)/sign-up')}
           activeOpacity={0.8}
         >
           <Text style={styles.nextText}>Get Started</Text>

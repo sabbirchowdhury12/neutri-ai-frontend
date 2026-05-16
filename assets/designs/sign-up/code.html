@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up | NutriAI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#f9f9fa",
+                      "primary-fixed-dim": "#4ae176",
+                      "error-container": "#ffdad6",
+                      "on-primary-container": "#004b1e",
+                      "secondary-fixed": "#dae2fd",
+                      "inverse-primary": "#4ae176",
+                      "primary": "#006e2f",
+                      "surface-variant": "#e2e2e3",
+                      "surface-container-low": "#f3f3f4",
+                      "surface-container": "#eeeeef",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#23005c",
+                      "secondary-container": "#dae2fd",
+                      "surface-container-highest": "#e2e2e3",
+                      "surface-dim": "#dadadb",
+                      "outline": "#6d7b6c",
+                      "outline-variant": "#bccbb9",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "inverse-on-surface": "#f0f1f2",
+                      "on-secondary-container": "#5c647a",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "on-primary": "#ffffff",
+                      "surface-tint": "#006e2f",
+                      "surface-bright": "#f9f9fa",
+                      "on-surface": "#1a1c1d",
+                      "error": "#ba1a1a",
+                      "tertiary": "#6d3bd7",
+                      "tertiary-fixed": "#e9ddff",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "surface": "#f9f9fa",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#4e02b8",
+                      "on-primary-fixed": "#002109",
+                      "on-secondary-fixed": "#131b2e",
+                      "surface-container-high": "#e8e8e9",
+                      "on-error": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed-variant": "#005321",
+                      "inverse-surface": "#2f3132",
+                      "tertiary-container": "#b89cff",
+                      "primary-fixed": "#6bff8f",
+                      "on-surface-variant": "#3d4a3d",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-background": "#1a1c1d",
+                      "secondary": "#565e74",
+                      "primary-container": "#22c55e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "24px",
+                      "stack-sm": "8px",
+                      "gutter": "16px",
+                      "stack-md": "16px",
+                      "unit": "8px",
+                      "container-margin": "20px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "label-sm": ["Plus Jakarta Sans"],
+                      "display": ["Plus Jakarta Sans"],
+                      "label-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Top AppBar (Suppressed Nav Shell as per Transactional Rule) -->
+<header class="w-full top-0 sticky bg-background flex items-center justify-between px-container-margin py-stack-md z-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="nutrition">nutrition</span>
+<span class="font-headline-md text-headline-md-mobile text-primary tracking-tight">NutriAI</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="close">close</span>
+</button>
+</header>
+<main class="flex-grow flex flex-col px-container-margin pb-stack-lg max-w-md mx-auto w-full">
+<!-- Hero Visual Section -->
+<div class="mt-stack-md mb-stack-lg overflow-hidden rounded-xl h-48 relative">
+<img class="w-full h-full object-cover" data-alt="A clean, high-resolution lifestyle photograph of fresh, vibrant green vegetables and citrus fruits arranged artistically on a white marble surface. The lighting is bright, airy, and high-key, reflecting a modern wellness aesthetic. The color palette features pops of organic greens and soft yellows against a minimalist white background, evoking a sense of health, vitality, and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVYehgECsm4TcRKEzCLTRQ2j4_j_W770OKAyheoadnmWBeR-2OQWqaO0AHOxcXNY0Zk93mbQxSh1C0UVZ8e0jyNedSoKlslZNAkC8QHMGyr6h6s_4LRbjzGb_wrIPv2Z9Fou-9Wu2M7rah_wfCd-h7KVaB_yr3yS0XXTeYpKRrdxVm0MWZBIgIuLfYVHkTo6h8JCuC_hHTSQoZv3sW1ATfFESqI9zFgfDezsNmNV3lKOvUN-lPMFBiZv5gnvLYgQ04BMGhjUTg0mA7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<!-- Header -->
+<section class="mb-stack-lg">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-stack-sm">Create Account</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Start your journey to algorithmic precision in nutrition and wellness today.</p>
+</section>
+<!-- Form Section -->
+<form class="space-y-stack-md" onsubmit="return false;">
+<!-- Name Input -->
+<div class="space-y-1">
+<label class="font-label-lg text-label-lg text-on-surface-variant ml-1" for="name">Full Name</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors" data-icon="person">person</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border-none rounded-lg ring-1 ring-outline-variant focus:ring-2 focus:ring-primary transition-all outline-none font-body-md text-body-md" id="name" placeholder="John Doe" type="text"/>
+</div>
+</div>
+<!-- Email Input -->
+<div class="space-y-1">
+<label class="font-label-lg text-label-lg text-on-surface-variant ml-1" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors" data-icon="mail">mail</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border-none rounded-lg ring-1 ring-outline-variant focus:ring-2 focus:ring-primary transition-all outline-none font-body-md text-body-md" id="email" placeholder="hello@example.com" type="email"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-1">
+<label class="font-label-lg text-label-lg text-on-surface-variant ml-1" for="password">Password</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors" data-icon="lock">lock</span>
+<input class="w-full pl-12 pr-12 py-4 bg-surface-container-lowest border-none rounded-lg ring-1 ring-outline-variant focus:ring-2 focus:ring-primary transition-all outline-none font-body-md text-body-md" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant" type="button">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- CTA Button -->
+<div class="pt-stack-sm">
+<button class="w-full py-4 bg-primary text-on-primary font-label-lg text-label-lg rounded-lg shadow-[0_4px_20px_0px_rgba(15,23,42,0.05)] active:scale-95 transition-all duration-200">
+                    Sign Up
+                </button>
+</div>
+</form>
+<!-- Divider -->
+<div class="relative my-stack-lg flex items-center">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">or continue with</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Social Login -->
+<button class="w-full py-4 bg-surface-container-lowest border border-outline-variant flex items-center justify-center gap-3 rounded-lg active:scale-95 transition-all duration-200 hover:bg-surface-container-low">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 12-4.53z" fill="#EA4335"></path>
+</svg>
+<span class="font-label-lg text-label-lg text-on-surface">Continue with Google</span>
+</button>
+<!-- Footer Link -->
+<footer class="mt-auto pt-stack-lg text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Already have an account? 
+                <a class="text-primary font-label-lg text-label-lg hover:underline underline-offset-4 ml-1" href="#">Log in</a>
+</p>
+</footer>
+</main>
+<!-- Content-free spacing for safe area on mobile devices -->
+<div class="h-6 w-full"></div>
+</body></html>

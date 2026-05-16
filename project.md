@@ -32,26 +32,28 @@ A React Native (Expo) mobile app called **NutriAI** — an AI-powered diet and c
 | SkeletonLoader | `SkeletonLoader.tsx` | Loading placeholder, includes MealSkeleton variant |
 | EmptyState | `EmptyState.tsx` | Empty screen with icon, title, description, action |
 
-#### Onboarding Screens Built (4/4)
+#### Onboarding Screens Built (10/10)
 | Screen | Route | Features |
 |--------|-------|----------|
-| Splash | `/(onboarding)/splash` | Logo box with "N", NutriAI title, tagline, spinner, footer text "Biological Vitality & Algorithmic Precision". Auto-redirects after 2.5s |
-| Onboarding 1 | `/(onboarding)/onboarding-1` | Brand header (NutriAI + Skip), food image with glassmorphism chips ("AI Scan 98%", "542 kcal identified"), title, description, 3-dot progress (first active), Next + Sign In |
-| Onboarding 2 | `/(onboarding)/onboarding-2` | Skip top-right, AI robot illustration, floating icons (Utensils, Sparkles), title "Get AI-powered meal plans", left-aligned text, dots (second active), Next + Log in |
-| Onboarding 3 | `/(onboarding)/onboarding-3` | Centered title, SVG ring (75% Daily Goal), Weight mini-card (-2.4kg) with bar chart, Energy mini-card (+15%) with dual bars, dots (third active), Get Started + Back |
+| Splash | `splash` | Logo box, NutriAI title, tagline, spinner. Auto-redirects 2.5s |
+| Onboarding 1 | `onboarding-1` | Brand header, food image with glassmorphism chips ("AI Scan 98%", "542 kcal"), dots (1/3), Next |
+| Onboarding 2 | `onboarding-2` | AI robot illustration, floating icons, dots (2/3), left-aligned text, Next |
+| Onboarding 3 | `onboarding-3` | SVG ring (75%), Weight mini-card (-2.4kg) with chart, Energy mini-card (+15%), dots (3/3), Get Started |
+| Sign Up | `sign-up` | NutriAI header, hero food image, form (name/email/password with icons), dark green Sign Up btn, Google login, "Log in" link |
+| Login | `login` | Centered logo, Welcome Back title, email/password with icons, Forgot Password link, primary-container Login btn, Google, "Sign Up" link |
+| Goal Selection | `goal-selection` | Back + NutriAI header, 3 goal cards (lose/maintain/gain) with icons + radio/check, food image, fixed Next btn |
+| Body Info | `body-info` | Back + NutriAI header, progress bar (66%), 4 fields (age/height/weight/target weight) in bento cards with unit labels, "Precision Algorithms" info, Next |
+| Activity Level | `activity-level` | Avatar + NutriAI header, progress bar (60%, Step 3/5), 4 level cards with radio selection, Next + "change later" note |
+| Summary | `summary` | Avatar + NutriAI header, progress bar (100%), calorie card (1,850 kcal with macros), BMI card with gradient scale, motivation card, NutriAI Insight card, "Let's Start" btn, bottom nav preview |
 
-#### Navigation
-- Root layout: Stack navigator with `(onboarding)` group
-- Onboarding layout: Stack with splash → onboarding-1 → onboarding-2 → onboarding-3
+#### Navigation Flow
+```
+splash → onboarding-1 → onboarding-2 → onboarding-3 → sign-up → login (optional)
+                                                                 ↓
+                                              goal-selection → body-info → activity-level → summary → (main)
+```
 
-### Not Started / Pending
-
-- Sign Up screen
-- Login screen
-- Goal Selection screen
-- Body Info screen
-- Activity Level screen
-- Summary screen
+#### Pending
 - Main app tabs (Home, Log, AI, Progress, Profile)
 - All main app screens (dashboard, food log, add food, scanner, AI meal suggester, AI chat, meal plan, progress, water tracker, streaks, subscription, profile, settings)
 - API integration (all data is mock/demo currently)

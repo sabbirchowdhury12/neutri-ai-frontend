@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#4ae176",
+                      "inverse-surface": "#2f3132",
+                      "on-primary-fixed-variant": "#005321",
+                      "surface-container": "#eeeeef",
+                      "primary-container": "#22c55e",
+                      "tertiary": "#6d3bd7",
+                      "outline": "#6d7b6c",
+                      "surface-bright": "#f9f9fa",
+                      "secondary-fixed": "#dae2fd",
+                      "primary": "#006e2f",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-container": "#b89cff",
+                      "tertiary-fixed": "#e9ddff",
+                      "surface": "#f9f9fa",
+                      "surface-dim": "#dadadb",
+                      "outline-variant": "#bccbb9",
+                      "on-primary-container": "#004b1e",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed": "#002109",
+                      "primary-fixed": "#6bff8f",
+                      "inverse-primary": "#4ae176",
+                      "surface-tint": "#006e2f",
+                      "on-secondary-container": "#5c647a",
+                      "on-secondary-fixed": "#131b2e",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f3f3f4",
+                      "secondary-container": "#dae2fd",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "inverse-on-surface": "#f0f1f2",
+                      "surface-variant": "#e2e2e3",
+                      "surface-container-highest": "#e2e2e3",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "background": "#f9f9fa",
+                      "on-tertiary-fixed": "#23005c",
+                      "on-surface-variant": "#3d4a3d",
+                      "secondary": "#565e74",
+                      "surface-container-high": "#e8e8e9",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#4e02b8",
+                      "on-surface": "#1a1c1d",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "on-background": "#1a1c1d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-margin": "20px",
+                      "unit": "8px",
+                      "stack-sm": "8px",
+                      "stack-md": "16px",
+                      "stack-lg": "24px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "display": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "label-sm": ["Plus Jakarta Sans"],
+                      "label-lg": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Top Navigation Anchor (Onboarding state - Suppressed Main Nav) -->
+<header class="w-full top-0 sticky bg-background dark:bg-background flex items-center justify-between px-container-margin py-stack-sm w-full z-50">
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-on-surface p-2 hover:bg-surface-container-low transition-colors rounded-full active:scale-95 duration-200">arrow_back</button>
+</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed-dim">VitalTrack</div>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</header>
+<main class="flex-1 px-container-margin pb-32">
+<!-- Onboarding Progress Bar -->
+<div class="mt-stack-md w-full bg-surface-container-high rounded-full h-1.5 mb-stack-lg">
+<div class="bg-primary-container h-full rounded-full w-2/3 transition-all duration-500 ease-out"></div>
+</div>
+<!-- Hero Content -->
+<div class="mb-stack-lg">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-stack-sm">Tell us about yourself</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Help us calculate your calorie needs.</p>
+</div>
+<!-- Form Layout (Bento-style card arrangement) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Age & Height Card -->
+<div class="bg-surface-container-lowest p-gutter rounded-xl border border-outline-variant/30 flex flex-col gap-stack-md">
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface-variant" for="age">Age</label>
+<div class="relative">
+<input class="w-full h-14 px-4 bg-surface-container-low border-0 focus:ring-2 focus:ring-primary-container rounded-lg font-body-md text-on-surface transition-all" id="age" placeholder="25" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-sm">years</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface-variant" for="height">Height</label>
+<div class="relative">
+<input class="w-full h-14 px-4 bg-surface-container-low border-0 focus:ring-2 focus:ring-primary-container rounded-lg font-body-md text-on-surface transition-all" id="height" placeholder="175" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-sm">cm</span>
+</div>
+</div>
+</div>
+<!-- Weight Metrics Card -->
+<div class="bg-surface-container-lowest p-gutter rounded-xl border border-outline-variant/30 flex flex-col gap-stack-md">
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface-variant" for="current_weight">Current Weight</label>
+<div class="relative">
+<input class="w-full h-14 px-4 bg-surface-container-low border-0 focus:ring-2 focus:ring-primary-container rounded-lg font-body-md text-on-surface transition-all" id="current_weight" placeholder="70" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-sm">kg</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface-variant" for="target_weight">Target Weight</label>
+<div class="relative">
+<input class="w-full h-14 px-4 bg-surface-container-low border-0 focus:ring-2 focus:ring-primary-container rounded-lg font-body-md text-on-surface transition-all" id="target_weight" placeholder="65" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-sm">kg</span>
+</div>
+</div>
+</div>
+<!-- Aesthetic Visual Guide (Full Width) -->
+<div class="md:col-span-2 relative h-40 overflow-hidden rounded-xl bg-surface-container-low">
+<img class="w-full h-full object-cover mix-blend-overlay opacity-40" data-alt="A clean and artistic high-angle shot of a minimalist home gym setting with a soft focus. The scene features a high-end yoga mat and sleek water bottle in soft green and slate tones, illuminated by natural morning sunlight streaming through a window. The overall mood is peaceful, healthy, and systematic, perfectly aligning with a digital wellness and nutrition application aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxtG3BcjyVYu4wM7WaF6JseZ_gW_kpvzguq6rdqswoDNCCPHRFZCFFLMWZPp-xq5wdTj4P8f2fhrx64M-W8ps72NkVDeAgERda97qVYgWbHLB21fW4e7-i9ZSPuknEM4xeV6Cv8jqdxR25SxP54SAlbL4_0BaEQ5aP9EaSf9MlVz5EODBthnj1mb_ZK_YHZLarNHZ6-JEEdvalPG7n9eaFmwR1BfuoM54_vJwZWt_01GF2CvNOdK1ztLiWwmf41MZ7fRHRr490r_9F"/>
+<div class="absolute inset-0 p-gutter flex flex-col justify-end">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">verified</span>
+<span class="font-label-lg text-label-lg">Precision Algorithms</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">We use the Mifflin-St Jeor formula for basal metabolic rate calculation.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Button Container (Fixed) -->
+<div class="fixed bottom-0 left-0 w-full p-container-margin bg-background/80 backdrop-blur-md z-40">
+<button class="w-full h-14 bg-primary-container text-on-primary-container font-headline-md text-headline-md rounded-xl shadow-[0_4px_20px_0px_rgba(15,23,42,0.05)] hover:brightness-95 active:scale-95 transition-all duration-200">
+            Next
+        </button>
+</div>
+<!-- No BottomNavBar for Onboarding Flow per The "Destination" Rule -->
+</body></html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VitalTrack - Goal Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-ring {
+            box-shadow: 0 0 0 2px #22c55e;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#4ae176",
+                        "inverse-surface": "#2f3132",
+                        "on-primary-fixed-variant": "#005321",
+                        "surface-container": "#eeeeef",
+                        "primary-container": "#22c55e",
+                        "tertiary": "#6d3bd7",
+                        "outline": "#6d7b6c",
+                        "surface-bright": "#f9f9fa",
+                        "secondary-fixed": "#dae2fd",
+                        "primary": "#006e2f",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#b89cff",
+                        "tertiary-fixed": "#e9ddff",
+                        "surface": "#f9f9fa",
+                        "surface-dim": "#dadadb",
+                        "outline-variant": "#bccbb9",
+                        "on-primary-container": "#004b1e",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#002109",
+                        "primary-fixed": "#6bff8f",
+                        "inverse-primary": "#4ae176",
+                        "surface-tint": "#006e2f",
+                        "on-secondary-container": "#5c647a",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f3f4",
+                        "secondary-container": "#dae2fd",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-variant": "#e2e2e3",
+                        "surface-container-highest": "#e2e2e3",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "background": "#f9f9fa",
+                        "on-tertiary-fixed": "#23005c",
+                        "on-surface-variant": "#3d4a3d",
+                        "secondary": "#565e74",
+                        "surface-container-high": "#e8e8e9",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#4e02b8",
+                        "on-surface": "#1a1c1d",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "on-background": "#1a1c1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "20px",
+                        "unit": "8px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "label-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Top App Bar (Suppressing leading avatar as it's an onboarding flow) -->
+<header class="w-full top-0 sticky bg-background z-50">
+<div class="flex items-center justify-between px-container-margin py-stack-sm w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-headline-lg-mobile" data-icon="arrow_back">arrow_back</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">VitalTrack</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="help">help</span>
+</div>
+</div>
+</header>
+<main class="flex-1 px-container-margin py-stack-lg flex flex-col max-w-md mx-auto w-full">
+<!-- Hero Section -->
+<div class="mb-stack-lg">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">What is your goal?</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">We will tailor your plan based on this.</p>
+</div>
+<!-- Goal Selection Cards -->
+<div class="space-y-stack-md flex-1">
+<!-- Lose Weight (Selected State) -->
+<button class="w-full text-left bg-surface-container-lowest border-2 border-primary-container rounded-xl p-stack-md shadow-[0_4px_20px_0px_rgba(15,23,42,0.05)] transition-all active:scale-[0.98] relative overflow-hidden group">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-[28px]" data-icon="trending_down">trending_down</span>
+</div>
+<div class="flex-1 pr-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Lose Weight</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Burn fat and get leaner through a sustainable calorie deficit.</p>
+</div>
+</div>
+<div class="absolute top-4 right-4 text-primary-container">
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</button>
+<!-- Maintain Weight -->
+<button class="w-full text-left bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:border-primary-container/50 transition-all active:scale-[0.98] group">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-secondary shrink-0 group-hover:bg-primary-container/10 group-hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[28px]" data-icon="balance">balance</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Maintain Weight</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Keep your current physique while optimizing your metabolic health.</p>
+</div>
+</div>
+</button>
+<!-- Gain Weight -->
+<button class="w-full text-left bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:border-primary-container/50 transition-all active:scale-[0.98] group">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-secondary shrink-0 group-hover:bg-primary-container/10 group-hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[28px]" data-icon="trending_up">trending_up</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Gain Weight</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Build muscle mass and strength with a healthy calorie surplus.</p>
+</div>
+</div>
+</button>
+</div>
+<!-- Illustration Section -->
+<div class="mt-stack-lg mb-stack-lg rounded-xl overflow-hidden h-40 bg-surface-container">
+<img alt="Healthy meal preparation" class="w-full h-full object-cover mix-blend-multiply opacity-80" data-alt="A clean, minimalist high-angle shot of a variety of vibrant healthy food ingredients including leafy greens, salmon, and avocados on a white surface. The lighting is bright and airy, following a modern wellness aesthetic with soft shadows. The color palette is dominated by fresh greens and natural tones, evoking a sense of biological vitality and systematic health tracking." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkWKhYaB5574MMwHSDw4LQkum81Z7CqnT-UswqJEInDbW7SjtjgGy0bGeI49B_qYHMyfo3-bZSTgvT1Uo7Lyuzx39zvRGISYUlm2pr-z6HxqHkzOE9nERXFLuKe1Q88dis7XfyBGqAMSQreN1mfp0cpWayDfd91hy1Sp3fwSB-shW7aKgf3Zme5Qg5S9UxH0DOOetvnO0vn7AyFOyJTfYtnQ3eH06sQDO1vgfo_jXzq7I6iKjtuiEl8mSKmR1CTHwVDfOs99Abnu3b"/>
+</div>
+</main>
+<!-- Fixed Bottom Action Area -->
+<footer class="sticky bottom-0 w-full bg-background/80 backdrop-blur-md px-container-margin py-stack-md">
+<button class="w-full bg-primary-container text-on-primary-container font-label-lg text-label-lg py-4 rounded-xl shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2">
+            Next
+            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<!-- Bottom Safe Area Spacer -->
+<div class="h-6"></div>
+</footer>
+</body></html>
