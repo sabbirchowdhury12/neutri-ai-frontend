@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VitalTrack - Progress</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .progress-ring { transform: rotate(-90deg); }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#b89cff",
+                        "primary": "#006e2f",
+                        "surface-tint": "#006e2f",
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "outline-variant": "#bccbb9",
+                        "on-surface-variant": "#3d4a3d",
+                        "background": "#f9f9fa",
+                        "surface-container-low": "#f3f3f4",
+                        "on-tertiary-container": "#4e02b8",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1a1c1d",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e8e8e9",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#dae2fd",
+                        "on-secondary-container": "#5c647a",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-fixed": "#23005c",
+                        "surface-variant": "#e2e2e3",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f3132",
+                        "error-container": "#ffdad6",
+                        "surface": "#f9f9fa",
+                        "tertiary-fixed": "#e9ddff",
+                        "outline": "#6d7b6c",
+                        "tertiary": "#6d3bd7",
+                        "surface-dim": "#dadadb",
+                        "surface-bright": "#f9f9fa",
+                        "on-primary-fixed-variant": "#005321",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "secondary": "#565e74",
+                        "primary-fixed": "#6bff8f",
+                        "on-background": "#1a1c1d",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eeeeef",
+                        "on-primary-container": "#004b1e",
+                        "primary-fixed-dim": "#4ae176",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e2e2e3",
+                        "on-secondary-fixed": "#131b2e",
+                        "primary-container": "#22c55e",
+                        "on-primary-fixed": "#002109",
+                        "inverse-primary": "#4ae176"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "container-margin": "20px",
+                        "stack-sm": "8px",
+                        "unit": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "label-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background z-40">
+<div class="flex items-center justify-between px-container-margin py-stack-sm w-full">
+<div class="flex items-center gap-3">
+<img alt="User Profile" class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="A clean, professional headshot of a healthy young adult smiling warmly. The photograph has soft, natural studio lighting with a high-key bright background. The aesthetic is modern and health-oriented, featuring a shallow depth of field that keeps the focus sharp on the subject while the background remains softly blurred." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYfCJfpD4Bb6N2YbhBDlYuvMU7wZU8y-oYSeq9pmHwjkPA7BYJfy_dl9wPkC_CqpDFJpst2kBEbPgkQQFc1epWZBe29Pus6nZsFU-MfdYK7ZGgtEd5nXjfbth4sVXP4XfoG7vU3hqs3fgZOw0vxxdD9lRzVenLSA0-nXJdHnZaMaOl4NBMimmgew1ORPb4h6CC6oVGoiVCxijKphpM8z_tB7RGXt4Cu4BSZ5JYG9_e94KBd-z7Sv3-xhtzlF4uwE1cY5XdNySBNY2Q"/>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">VitalTrack</span>
+</div>
+<div class="flex items-center">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container-low transition-colors rounded-full active:scale-95 duration-200" data-icon="notifications">notifications</button>
+</div>
+</div>
+</header>
+<main class="px-container-margin py-stack-md flex flex-col gap-stack-lg">
+<!-- Streak & Overview Bento Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- Streak Card -->
+<div class="bg-primary-container p-stack-md rounded-xl text-on-primary-container flex items-center justify-between shadow-[0_4px_20px_0px_rgba(15,23,42,0.05)]">
+<div>
+<span class="font-label-sm text-label-sm opacity-90 block mb-1">Consistency King</span>
+<h2 class="font-headline-md text-headline-md">12 Day Streak</h2>
+</div>
+<div class="bg-white/20 p-3 rounded-full">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<!-- Weight Progress Summary -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl border border-outline-variant flex justify-between items-center">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Weight Target</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-on-surface">70kg</span>
+<span class="material-symbols-outlined text-primary text-sm">trending_down</span>
+<span class="font-label-lg text-label-lg text-secondary">65kg</span>
+</div>
+</div>
+<div class="relative flex items-center justify-center w-16 h-16">
+<svg class="progress-ring w-full h-full">
+<circle class="text-surface-container-high" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-primary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="44" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-[10px] font-bold">75%</span>
+</div>
+</div>
+</section>
+<!-- Weight Trend Chart Section -->
+<section class="bg-surface-container-lowest p-stack-md rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Weight Trends</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Last 30 Days</span>
+</div>
+<div class="h-48 w-full flex items-end justify-between gap-1 relative pt-4">
+<!-- SVG Line Chart Mockup -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" preserveaspectratio="none">
+<path d="M 0 140 Q 50 130, 100 135 T 200 110 T 300 115 T 400 90 T 500 95 T 600 80" fill="none" stroke="#006e2f" stroke-linecap="round" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#22c55e" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#22c55e" stop-opacity="0"></stop>
+</lineargradient>
+<path d="M 0 140 Q 50 130, 100 135 T 200 110 T 300 115 T 400 90 T 500 95 T 600 80 V 160 H 0 Z" fill="url(#chartGradient)" vector-effect="non-scaling-stroke"></path>
+</svg>
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-10">
+<div class="border-t border-on-surface"></div>
+<div class="border-t border-on-surface"></div>
+<div class="border-t border-on-surface"></div>
+<div class="border-t border-on-surface"></div>
+</div>
+</div>
+<div class="flex justify-between mt-stack-sm px-1">
+<span class="font-label-sm text-[10px] text-on-surface-variant">Day 1</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Day 15</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Day 30</span>
+</div>
+</section>
+<!-- Daily Calorie Bar Chart -->
+<section class="bg-surface-container-lowest p-stack-md rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Calorie Intake</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Last 7 Days</span>
+</div>
+<div class="flex items-end justify-around h-32 gap-3">
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-primary-container opacity-40 h-[60%] rounded-t-lg"></div>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Mon</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-primary-container opacity-60 h-[85%] rounded-t-lg"></div>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Tue</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-primary-container h-[95%] rounded-t-lg"></div>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Wed</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-primary-container opacity-50 h-[70%] rounded-t-lg"></div>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Thu</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-error-container h-[100%] rounded-t-lg"></div>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Fri</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-primary-container opacity-80 h-[90%] rounded-t-lg"></div>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Sat</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-primary-container opacity-30 h-[45%] rounded-t-lg"></div>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Sun</span>
+</div>
+</div>
+</section>
+<!-- Badges Earned Section -->
+<section class="mb-8">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Badges Earned</h3>
+<button class="text-primary font-label-lg text-label-lg">View All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+<div class="min-w-[100px] flex flex-col items-center gap-2 p-stack-sm bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<span class="font-label-sm text-[11px] text-center leading-tight">First Week Clean</span>
+</div>
+<div class="min-w-[100px] flex flex-col items-center gap-2 p-stack-sm bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+</div>
+<span class="font-label-sm text-[11px] text-center leading-tight">Early Bird</span>
+</div>
+<div class="min-w-[100px] flex flex-col items-center gap-2 p-stack-sm bg-surface-container-low rounded-xl border border-outline-variant">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<span class="font-label-sm text-[11px] text-center leading-tight">Gym Regular</span>
+</div>
+<div class="min-w-[100px] flex flex-col items-center gap-2 p-stack-sm bg-surface-container-low rounded-xl border border-outline-variant grayscale">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">military_tech</span>
+</div>
+<span class="font-label-sm text-[11px] text-center leading-tight">Locked</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-lowest shadow-[0_-4px_20px_0px_rgba(15,23,42,0.05)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-label-sm text-label-sm">Log</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-sm text-label-sm">AI</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-label-sm text-label-sm">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

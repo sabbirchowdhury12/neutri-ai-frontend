@@ -57,25 +57,32 @@ splash → onboarding-1 → onboarding-2 → onboarding-3 → sign-up → login 
 
 | Screen | File | Features |
 |--------|------|----------|
-| Home Dashboard | `(main)/index.tsx` | Calorie ring, macro bars (protein/carbs/fat), water tracker, today's meals list, NutriAI insight tip, avatar header |
-| Food Log | `(main)/food-log.tsx` | Daily date header, total nutrition summary (cal/protein/carbs/fat), SectionList grouped by meal type (Breakfast/Lunch/Dinner/Snacks), FAB to add food, scan button |
-| Add Food | `(main)/add-food.tsx` | Search bar with clear, 10 recent foods with serving sizes & macros, select-to-add flow, scan shortcut |
-| Food Camera Scanner | `(main)/scan.tsx` | Camera viewfinder with scan frame corners, "Ready to Scan" state, mock 2s scan with result card (name, serving, macros, 94% confidence), scan again + log actions |
-| AI Meal Suggester | `(main)/ai-suggest.tsx` | Chat UI with AI avatar, quick prompt chips, contextual AI responses with suggestion cards (3 per query), "Add to Log" buttons, mock responses for protein/dinner/breakfast/snack/meal-prep queries |
-| Progress | `(main)/progress.tsx` | Placeholder screen |
-| Profile | `(main)/profile.tsx` | Placeholder screen |
+| Home Dashboard | `(main)/index.tsx` | Calorie ring, macro bars, water tracker card (links to Water Tracker), today's meals, NutriAI insight tip, avatar header |
+| Food Log | `(main)/food-log.tsx` | Daily date, total nutrition summary, SectionList by meal type (Breakfast/Lunch/Dinner/Snacks), FAB to add food, scan button |
+| Add Food | `(main)/add-food.tsx` | Search with clear, 10 recent foods with serving/macros, tap-to-select with badge, scan shortcut |
+| Food Camera Scanner | `(main)/scan.tsx` | Camera viewfinder with corner frames, mock 2s scan → result card (name, macros, 94% confidence), log + scan again |
+| AI Meal Suggester | `(main)/ai-suggest.tsx` | Chat UI with quick prompts, contextual AI responses with suggestion cards, "Add to Log" buttons, link to AI Coach |
+| AI Coach | `(main)/ai-coach.tsx` | Full AI coach chat with avatar, online status, typing area with mic/add, suggestion chips, food macro cards in responses (keto-approved walnuts) |
+| Progress | `(main)/progress.tsx` | Streak card (12 day), weight target ring (75%), SVG weight trend chart, 7-day calorie bar chart, badges row (First Week / Early Bird / Gym Regular / Locked) |
+| Water Tracker | `(main)/water-tracker.tsx` | Water drop visualization (1500/2500ml), +250ml/+500ml buttons, last drink/completion stats, hydration history log, vital tip card |
+| Weekly Meal Plan | `(main)/meal-plan.tsx` | Horizontal 7-day selector (Wed highlighted), nutrition chips (1850 kcal, 120g protein), meal cards with images (Breakfast/Lunch/Dinner/Snack), tags (High Protein / Plant Based / Keto Friendly) |
+| Profile | `(main)/profile.tsx` | User avatar + name, premium badge, stats grid (Weight/BMI/Streak), goal progress bar (80%), quick links to Streaks & Badges + NutriAI Pro, settings list, logout |
+| Settings | `(main)/settings.tsx` | Account (Email, Password), Preferences (Notifications toggle, Unit System, Language), Support (Help Center, Privacy Policy, Terms of Service), Delete Account |
+| Streak & Badges | `(main)/streak-badges.tsx` | Hero streak section (12 day fire), week progress circles, 3x2 badges grid (unlocked/locked), upcoming milestones with progress bars, share streak button |
+| Subscription Pro | `(main)/subscription.tsx` | NutriAI Pro badge, Monthly/Yearly toggle (Save 25%), Free vs Pro plan comparison with feature lists, RECOMMENDED badge on Pro, trust badges (Secure Payment / Privacy / Cloud), testimonial card |
 
 #### Navigation Flow (Main)
 ```
 Bottom Tabs: Home | Log | AI | Progress | Profile
-  - Log tab: Food Log → Add Food (push) → Scanner (push)
-  - AI tab: AI Meal Suggester (chat interface)
+  - Home tab  → Water Tracker (push)
+  - Log tab   → Food Log → Add Food (push) → Scanner (push)
+  - AI tab    → AI Meal Suggester → AI Coach (push)
+  - Progress  → Streak & Badges (push via "View All")
+  - Profile   → Settings (push), Streak & Badges (push), Subscription Pro (push)
 ```
 
 #### Pending
 - API integration (all data is mock/demo currently)
-- Progress and Profile screens (placeholders)
-- Deeper screens (AI chat detail, meal plan, water tracker, streaks, subscription, settings)
 
 ---
 
@@ -173,8 +180,14 @@ nutri-ai/
 │       ├── add-food.tsx      # Add Food (search + select)
 │       ├── scan.tsx          # Food Camera Scanner (mock scan)
 │       ├── ai-suggest.tsx    # AI Meal Suggester (chat interface)
-│       ├── progress.tsx      # Progress (placeholder)
-│       └── profile.tsx       # Profile (placeholder)
+│       ├── ai-coach.tsx      # AI Coach (full chat + food cards)
+│       ├── progress.tsx      # Progress (streak, charts, badges)
+│       ├── water-tracker.tsx # Water Tracker (drop viz, history)
+│       ├── meal-plan.tsx     # Weekly Meal Plan (7-day, meal cards)
+│       ├── profile.tsx       # Profile (hero, stats, links)
+│       ├── settings.tsx      # Settings (account, prefs, support)
+│       ├── streak-badges.tsx  # Streak & Badges (hero, grid, milestones)
+│       └── subscription.tsx  # Subscription Pro (plans, toggle, trial)
 ├── components/
 │   ├── NutriButton.tsx
 │   ├── NutriCard.tsx
@@ -208,11 +221,11 @@ App Start
        └─ summary (Let's Start → (main))
 
   └─> (main) tabs
-       ├─ Home (index)        — Dashboard with calorie ring, macros, meals
-       ├─ Log (food-log)      — Food Log → Add Food → Scanner
-       ├─ AI (ai-suggest)     — AI Meal Suggester chat
-       ├─ Progress (progress) — Placeholder
-       └─ Profile (profile)   — Placeholder
+       ├─ Home (index)          — Dashboard → Water Tracker
+       ├─ Log (food-log)        — Food Log → Add Food → Scanner
+       ├─ AI (ai-suggest)       — AI Suggester → AI Coach
+       ├─ Progress (progress)   — Progress → Streak & Badges
+       └─ Profile (profile)     — Profile → Settings / Streaks / Subscription
 ```
 
 ---

@@ -70,11 +70,11 @@ export default function HomeDashboard() {
         </View>
 
         <View style={styles.quickStats}>
-          <View style={styles.statCard}>
+          <TouchableOpacity style={styles.statCard} onPress={() => router.push('/(main)/water-tracker')}>
             <Droplets size={20} color={Colors.primary} />
             <Text style={styles.statValue}>{waterIntake}/{waterTarget}</Text>
             <Text style={styles.statLabel}>Water</Text>
-          </View>
+          </TouchableOpacity>
           <View style={styles.statCard}>
             <Flame size={20} color={Colors.warning} />
             <Text style={styles.statValue}>{caloriesConsumed}</Text>

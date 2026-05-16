@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#b89cff",
+                    "primary": "#006e2f",
+                    "surface-tint": "#006e2f",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "outline-variant": "#bccbb9",
+                    "on-surface-variant": "#3d4a3d",
+                    "background": "#f9f9fa",
+                    "surface-container-low": "#f3f3f4",
+                    "on-tertiary-container": "#4e02b8",
+                    "on-primary": "#ffffff",
+                    "on-surface": "#1a1c1d",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e8e8e9",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#dae2fd",
+                    "on-secondary-container": "#5c647a",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-tertiary-fixed": "#23005c",
+                    "surface-variant": "#e2e2e3",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2f3132",
+                    "error-container": "#ffdad6",
+                    "surface": "#f9f9fa",
+                    "tertiary-fixed": "#e9ddff",
+                    "outline": "#6d7b6c",
+                    "tertiary": "#6d3bd7",
+                    "surface-dim": "#dadadb",
+                    "surface-bright": "#f9f9fa",
+                    "on-primary-fixed-variant": "#005321",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "secondary": "#565e74",
+                    "primary-fixed": "#6bff8f",
+                    "on-background": "#1a1c1d",
+                    "secondary-container": "#dae2fd",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eeeeef",
+                    "on-primary-container": "#004b1e",
+                    "primary-fixed-dim": "#4ae176",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e2e2e3",
+                    "on-secondary-fixed": "#131b2e",
+                    "primary-container": "#22c55e",
+                    "on-primary-fixed": "#002109",
+                    "inverse-primary": "#4ae176"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "stack-lg": "24px",
+                    "container-margin": "20px",
+                    "stack-sm": "8px",
+                    "unit": "8px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "display": ["Plus Jakarta Sans"],
+                    "label-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chat-container {
+            height: calc(100vh - 180px);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e2e3;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-background dark:bg-background flex items-center justify-between px-container-margin py-stack-sm shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high border-2 border-primary-container">
+<img alt="NutriAI Avatar" class="w-full h-full object-cover" data-alt="A futuristic and friendly digital assistant avatar presented as a minimalist 3D icon with a soft glowing halo. The design uses a palette of fresh greens and clean whites, set against a blurred high-tech medical laboratory background. The lighting is bright and optimistic, reflecting a soft-tech aesthetic that is both professional and approachable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBirKOQG91lab9zKUSbTYn3Ohl1-6Ritaf5NmCPyE7vOrNl7dOVw-ryCjRrmzoSrD2z_a1N0LWa_0V-JVFUjW1ZI1MzOwe71gCIdiagP77rCIO9GNJfXxrCEQwwSjPqot1b0L5UKLQYNNJiT4DIzwTIBT8vPLKv4SLAe0Bnsd_mhtVxEe3V_qox4lgi8CYu56cdIC-qS1YpziDDHpxjYYD19NMHYByQL-wZpefX8Lq5GO0oMOM2GhD5IZawi9IZ_xBIjxaVbNKZC8Iv"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md-mobile text-primary">AI Coach</h1>
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 bg-primary-container rounded-full animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">NutriAI is online</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">info</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Chat Canvas -->
+<main class="flex-1 overflow-y-auto px-container-margin py-stack-lg space-y-stack-lg chat-container">
+<!-- AI Welcome Message -->
+<div class="flex items-end gap-3 max-w-[85%]">
+<div class="w-8 h-8 rounded-full flex-shrink-0 overflow-hidden bg-primary-container">
+<img alt="NutriAI Mini" class="w-full h-full object-cover" data-alt="A close-up view of a friendly AI robot face with glowing green eyes and a simple smile, designed in a soft-tech corporate style. The background is a clean, out-of-focus wellness clinic. The lighting is even and soft, emphasizing purity and precision in digital health assistance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfYQKei6U4HMwdRZnGN9BdteT5s4LLjZQWah7uOOQoMPxUG9FmyHmEgLieobLclvoG03THvG__mcXwQ7ltFMFGsC0gY4L2Bbo4VcIL2sgmnpslWU9hNX_ipimu3oesxV5soTJvmo-8bPfGveJZMbVk6Eb1B6_kfq0gVdd0oO1iq1t9yiBv1CGhINo29M1EdvSh6yXoCXrsFaXofAYRmAo_I0R8bf_aYTR0MgNeMXsVz5rKszPB8_iAW3-BfFr4B2P2SIfVCnTSRn_K"/>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-2xl rounded-bl-none shadow-sm">
+<p class="font-body-md text-body-md text-on-surface">Hello! I'm NutriAI, your personal vitality assistant. How can I help you reach your health goals today?</p>
+<span class="block mt-2 font-label-sm text-label-sm text-on-surface-variant opacity-70">10:02 AM</span>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-end justify-end gap-3 ml-auto max-w-[85%]">
+<div class="bg-primary-container p-4 rounded-2xl rounded-br-none shadow-md">
+<p class="font-body-md text-body-md text-on-primary">I'm feeling a bit tired this afternoon. What should I eat for a quick energy boost that won't ruin my keto streak?</p>
+<span class="block mt-2 font-label-sm text-label-sm text-on-primary opacity-80 text-right">10:04 AM</span>
+</div>
+</div>
+<!-- AI Response -->
+<div class="flex items-end gap-3 max-w-[85%]">
+<div class="w-8 h-8 rounded-full flex-shrink-0 overflow-hidden bg-primary-container">
+<img alt="NutriAI Mini" class="w-full h-full object-cover" data-alt="A clean and modern AI assistant icon with a soft green glow, set in a professional corporate health context. The design is minimalist, focusing on clarity and algorithmic precision, with a bright white environment that feels sterile yet welcoming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmiVMg-E8Nd4FmqYJIrm_IT4wA0zTK_Z0ZUk_a-CEdduDasiHy1p8qHJPEPzOhRUj_MBgjidtBr5dFBo0JA2Ws3GAutIg9-BLxinIJb_8X5vHxfhw-r9FUvnm4zgPUFs_ZW6OFloJLoaKUHNnxLBJIgk_iBqjQ6kwwnbmuPAYXmInAnow3vPC9L6WRIG4LnxMfmoqBwgiD19OY-UUSxNqUVGzMb1KGfGTzLbfGr4JzPHzHGjSOAhRPO0pAKIula8l4RUxTWYy3mnhT"/>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-2xl rounded-bl-none shadow-sm space-y-3">
+<p class="font-body-md text-body-md text-on-surface">For a keto-friendly energy boost, I recommend a handful of walnuts or a small piece of dark chocolate (85%+ cocoa).</p>
+<div class="bg-surface-container-low p-3 rounded-xl border border-outline-variant/30">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-lg text-label-lg text-primary">Walnut Snack (28g)</span>
+<span class="font-label-sm text-label-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full">Keto Approved</span>
+</div>
+<div class="grid grid-cols-3 gap-2 text-center">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Carbs</p>
+<p class="font-headline-md text-headline-md-mobile text-on-surface">4g</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Protein</p>
+<p class="font-headline-md text-headline-md-mobile text-on-surface">4g</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Fats</p>
+<p class="font-headline-md text-headline-md-mobile text-on-surface">18g</p>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Would you like me to log this for your afternoon snack?</p>
+<span class="block mt-2 font-label-sm text-label-sm text-on-surface-variant opacity-70">10:05 AM</span>
+</div>
+</div>
+</main>
+<!-- Interaction & Suggestions -->
+<section class="bg-background pb-safe px-container-margin pt-2 border-t border-outline-variant/20">
+<!-- Suggestion Chips -->
+<div class="flex gap-2 overflow-x-auto py-3 no-scrollbar">
+<button class="flex-shrink-0 px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full font-label-lg text-label-lg text-on-surface-variant hover:border-primary hover:text-primary transition-all active:scale-95">
+                How much protein should I eat?
+            </button>
+<button class="flex-shrink-0 px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full font-label-lg text-label-lg text-on-surface-variant hover:border-primary hover:text-primary transition-all active:scale-95">
+                Suggest a low-carb snack
+            </button>
+<button class="flex-shrink-0 px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full font-label-lg text-label-lg text-on-surface-variant hover:border-primary hover:text-primary transition-all active:scale-95">
+                Explain my fiber intake
+            </button>
+</div>
+<!-- Input Area -->
+<div class="flex items-center gap-3 py-stack-sm mb-4">
+<div class="flex-1 bg-surface-container-low rounded-2xl flex items-center px-4 py-1.5 focus-within:ring-2 focus-within:ring-primary-container transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-3">add_circle</span>
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-body-md text-on-surface py-2" placeholder="Message NutriAI..." type="text"/>
+<span class="material-symbols-outlined text-on-surface-variant ml-2">mic</span>
+</div>
+<button class="w-12 h-12 bg-primary-container rounded-2xl flex items-center justify-center text-on-primary shadow-md active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</section>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-lowest dark:bg-surface-container-lowest shadow-[0_-4px_20px_0px_rgba(15,23,42,0.05)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-primary transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-primary transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-sm text-label-sm">Log</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-on-primary-fixed-variant text-on-primary-container dark:text-primary-fixed-dim rounded-xl px-3 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm">AI</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-primary transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-sm text-label-sm">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-primary transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<!-- Spacer for Bottom Nav -->
+<div class="h-20"></div>
+</body></html>

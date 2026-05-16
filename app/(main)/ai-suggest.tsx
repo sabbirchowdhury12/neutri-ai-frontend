@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, KeyboardAvoidingView, Platform } from 'react-native';
+import { useRouter } from 'expo-router';
 import { Send, Sparkles, Bot, RefreshCw, ChevronRight } from 'lucide-react-native';
 import { Colors, Typography, Spacing, Radius, shadow } from '@/constants/theme';
 import { NutriCard } from '@/components/NutriCard';
@@ -163,6 +164,7 @@ const msgStyles = StyleSheet.create({
 });
 
 export default function AISuggestScreen() {
+  const router = useRouter();
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState('');
   const scrollRef = useRef<ScrollView>(null);
@@ -197,7 +199,7 @@ export default function AISuggestScreen() {
           <Bot size={24} color={Colors.primaryContainer} />
           <Text style={styles.headerTitle}>AI Meal Suggester</Text>
         </View>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => router.push('/(main)/ai-coach')}>
           <RefreshCw size={20} color={Colors.primaryContainer} />
         </TouchableOpacity>
       </View>
