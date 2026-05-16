@@ -38,7 +38,7 @@ export function MealSkeleton() {
 
 const styles = StyleSheet.create({
   skeleton: {
-    backgroundColor: Colors.surfaceAlt,
+    backgroundColor: Colors.surfaceContainerHighest,
   },
   mealSkeleton: {
     flexDirection: 'row',

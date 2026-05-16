@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.sm,
   },
   title: {
-    ...Typography.h3,
+    ...Typography.h1Mobile,
     color: Colors.text,
     textAlign: 'center',
   },

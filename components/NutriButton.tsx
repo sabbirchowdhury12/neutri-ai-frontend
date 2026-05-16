@@ -26,7 +26,7 @@ export function NutriButton({ title, onPress, variant = 'primary', loading, disa
       activeOpacity={0.8}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'primary' ? Colors.white : Colors.primary} />
+        <ActivityIndicator color={variant === 'primary' ? Colors.onPrimaryContainer : Colors.primaryContainer} />
       ) : (
         <Text
           style={[
@@ -46,18 +46,18 @@ export function NutriButton({ title, onPress, variant = 'primary', loading, disa
 const styles = StyleSheet.create({
   base: {
     height: 52,
-    borderRadius: Radius.xl,
+    borderRadius: Radius.lg,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: Spacing.lg,
   },
   primary: {
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.primaryContainer,
   },
   outline: {
     backgroundColor: 'transparent',
     borderWidth: 1.5,
-    borderColor: Colors.primary,
+    borderColor: Colors.primaryContainer,
   },
   ghost: {
     backgroundColor: 'transparent',
@@ -66,15 +66,15 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   text: {
-    ...Typography.bodyBold,
+    ...Typography.labelLg,
   },
   primaryText: {
-    color: Colors.white,
+    color: Colors.onPrimaryContainer,
   },
   outlineText: {
-    color: Colors.primary,
+    color: Colors.primaryContainer,
   },
   ghostText: {
-    color: Colors.primary,
+    color: Colors.onSurfaceVariant,
   },
 });

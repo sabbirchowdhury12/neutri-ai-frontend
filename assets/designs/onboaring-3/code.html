@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VitalTrack - Reach Your Goal Faster</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#f9f9fa",
+                    "primary-fixed-dim": "#4ae176",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#004b1e",
+                    "secondary-fixed": "#dae2fd",
+                    "inverse-primary": "#4ae176",
+                    "primary": "#006e2f",
+                    "surface-variant": "#e2e2e3",
+                    "surface-container-low": "#f3f3f4",
+                    "surface-container": "#eeeeef",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#23005c",
+                    "secondary-container": "#dae2fd",
+                    "surface-container-highest": "#e2e2e3",
+                    "surface-dim": "#dadadb",
+                    "outline": "#6d7b6c",
+                    "outline-variant": "#bccbb9",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-container": "#5c647a",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#006e2f",
+                    "surface-bright": "#f9f9fa",
+                    "on-surface": "#1a1c1d",
+                    "error": "#ba1a1a",
+                    "tertiary": "#6d3bd7",
+                    "tertiary-fixed": "#e9ddff",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "surface": "#f9f9fa",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#4e02b8",
+                    "on-primary-fixed": "#002109",
+                    "on-secondary-fixed": "#131b2e",
+                    "surface-container-high": "#e8e8e9",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#005321",
+                    "inverse-surface": "#2f3132",
+                    "tertiary-container": "#b89cff",
+                    "primary-fixed": "#6bff8f",
+                    "on-surface-variant": "#3d4a3d",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-background": "#1a1c1d",
+                    "secondary": "#565e74",
+                    "primary-container": "#22c55e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "24px",
+                    "stack-sm": "8px",
+                    "gutter": "16px",
+                    "stack-md": "16px",
+                    "unit": "8px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "display": ["Plus Jakarta Sans"],
+                    "label-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .chart-gradient-1 { background: linear-gradient(180deg, #22C55E 0%, rgba(34, 197, 94, 0) 100%); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-between px-container-margin py-12 max-w-md mx-auto w-full">
+<!-- Header Section -->
+<div class="w-full text-center space-y-stack-sm pt-8">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Reach your goal faster</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[280px] mx-auto">Visualize your progress with intelligent charts and daily insights.</p>
+</div>
+<!-- Illustration Area (Bento-style visualization) -->
+<div class="w-full grid grid-cols-2 gap-4 my-stack-lg">
+<!-- Progress Circle Card -->
+<div class="col-span-2 bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_20px_0px_rgba(15,23,42,0.05)] border border-outline-variant/30 flex flex-col items-center">
+<div class="relative w-40 h-40 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="110" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-display text-display text-primary">75%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Daily Goal</span>
+</div>
+</div>
+</div>
+<!-- Mini Insight Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_20px_0px_rgba(15,23,42,0.05)] border border-outline-variant/30">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[20px]">trending_up</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Weight</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">-2.4kg</div>
+<div class="h-8 mt-2 w-full bg-surface-container rounded-sm overflow-hidden flex items-end">
+<div class="w-1/4 h-2/3 bg-primary/20 mr-1 rounded-t-sm"></div>
+<div class="w-1/4 h-full bg-primary/40 mr-1 rounded-t-sm"></div>
+<div class="w-1/4 h-3/4 bg-primary/60 mr-1 rounded-t-sm"></div>
+<div class="w-1/4 h-1/2 bg-primary mr-1 rounded-t-sm"></div>
+</div>
+</div>
+<!-- Mini Insight Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_20px_0px_rgba(15,23,42,0.05)] border border-outline-variant/30">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]">bolt</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Energy</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">+15%</div>
+<div class="mt-2 flex gap-1">
+<div class="w-full h-1 bg-tertiary rounded-full"></div>
+<div class="w-2/3 h-1 bg-outline-variant rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Image Illustration -->
+<div class="hidden">
+<img data-alt="A clean and modern UI visualization of a health dashboard with vibrant green and purple progress charts. The scene features soft 3D elements like a stylized heart icon and floating data points against a soft grey background. The lighting is bright and airy, reflecting a high-end digital wellness experience. The aesthetic is corporate yet friendly, focusing on biological vitality and precision tracking." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo-O_3kDn1M-pVxwYtHJ-TnwdO0fs3ITWCZMje6iA8hJxZHzzTHE9uxLhCf2KNLL16ucOz3qXsp-ge2bo5Svk13ejH70_8CDoi1QeIXZdR5WAvjGh4NQ65yfZ9AgJUyr0RbEj4oYSfce5kuDvfiWwrNFXCEzRDHRz3WndbIpgslU8LF7TMwzePjUIiQLblnIiZq7JH0yPSUwV7vMZp2aOfIxNHVcFpqNa46FVQaMTmcdqAQtwc12sMHTadLZs6rmf4rj5GPm0QromV"/>
+</div>
+<!-- Footer / Action Area -->
+<div class="w-full space-y-stack-lg">
+<!-- Onboarding Step Indicator -->
+<div class="flex justify-center items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<div class="w-6 h-2 rounded-full bg-primary"></div>
+</div>
+<!-- Primary Action -->
+<div class="space-y-stack-md">
+<button class="w-full bg-primary-container text-on-primary-container font-label-lg text-label-lg py-4 rounded-xl shadow-[0_4px_20px_0px_rgba(15,23,42,0.05)] hover:opacity-90 active:scale-95 transition-all duration-200">
+                    Get Started
+                </button>
+<button class="w-full text-on-surface-variant font-label-lg text-label-lg py-2 hover:bg-surface-container-low transition-colors rounded-lg">
+                    Back
+                </button>
+</div>
+</div>
+</main>
+<!-- Navigation Shell Suppressed as per "The Destination Rule" for Transactional/Onboarding screens -->
+</body></html>

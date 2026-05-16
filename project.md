@@ -1,0 +1,197 @@
+# NutriAI - AI Diet & Calorie Tracking App
+
+## Project Overview
+
+A React Native (Expo) mobile app called **NutriAI** — an AI-powered diet and calorie tracking app for Android. Built with Expo SDK 54, React Native 0.81, TypeScript, and expo-router.
+
+---
+
+## Current Status
+
+### Completed
+
+#### Design System
+- **Theme** (`constants/theme.ts`): Full design token system matching "Vitality Logic" design
+  - Colors: Primary dark green `#006e2f`, container bright green `#22c55e`, background `#f9f9fa`
+  - Typography: Plus Jakarta Sans (display 40px, h1 32px, h1Mobile 24px, body 16px, labels)
+  - Spacing: 8px unit system (containerMargin 20px, stackSm/Md/Lg)
+  - Radius: sm 4px, md 8px, lg 12px, xl 16px, xxl 24px, full 9999px
+  - Shadows: Soft, diffused (y:4, blur:20, opacity:0.05, color:#0F172A)
+- **Font**: Plus Jakarta Sans (via Google Fonts)
+
+#### Reusable Components (`components/`)
+| Component | File | Purpose |
+|-----------|------|---------|
+| NutriButton | `NutriButton.tsx` | 3 variants: primary (green bg), outline, ghost |
+| NutriCard | `NutriCard.tsx` | Rounded card with surface bg, optional padding |
+| NutriInput | `NutriInput.tsx` | Labeled input with error state, keyboard types |
+| ScreenHeader | `ScreenHeader.tsx` | Title + back button + optional right action |
+| CalorieRing | `CalorieRing.tsx` | SVG circular progress ring (react-native-svg) |
+| MacroBar | `MacroBar.tsx` | Protein/Carbs/Fat progress bars |
+| MealCard | `MealCard.tsx` | Food item display with name, cals, macros |
+| SkeletonLoader | `SkeletonLoader.tsx` | Loading placeholder, includes MealSkeleton variant |
+| EmptyState | `EmptyState.tsx` | Empty screen with icon, title, description, action |
+
+#### Onboarding Screens Built (4/4)
+| Screen | Route | Features |
+|--------|-------|----------|
+| Splash | `/(onboarding)/splash` | Logo box with "N", NutriAI title, tagline, spinner, footer text "Biological Vitality & Algorithmic Precision". Auto-redirects after 2.5s |
+| Onboarding 1 | `/(onboarding)/onboarding-1` | Brand header (NutriAI + Skip), food image with glassmorphism chips ("AI Scan 98%", "542 kcal identified"), title, description, 3-dot progress (first active), Next + Sign In |
+| Onboarding 2 | `/(onboarding)/onboarding-2` | Skip top-right, AI robot illustration, floating icons (Utensils, Sparkles), title "Get AI-powered meal plans", left-aligned text, dots (second active), Next + Log in |
+| Onboarding 3 | `/(onboarding)/onboarding-3` | Centered title, SVG ring (75% Daily Goal), Weight mini-card (-2.4kg) with bar chart, Energy mini-card (+15%) with dual bars, dots (third active), Get Started + Back |
+
+#### Navigation
+- Root layout: Stack navigator with `(onboarding)` group
+- Onboarding layout: Stack with splash → onboarding-1 → onboarding-2 → onboarding-3
+
+### Not Started / Pending
+
+- Sign Up screen
+- Login screen
+- Goal Selection screen
+- Body Info screen
+- Activity Level screen
+- Summary screen
+- Main app tabs (Home, Log, AI, Progress, Profile)
+- All main app screens (dashboard, food log, add food, scanner, AI meal suggester, AI chat, meal plan, progress, water tracker, streaks, subscription, profile, settings)
+- API integration (all data is mock/demo currently)
+
+---
+
+## Design Guidelines
+
+### Color Palette
+- **Primary (`#006e2f`)**: Dark green for text/icons, high-contrast typography
+- **Primary Container (`#22c55e`)**: Bright green for buttons, progress indicators, success states
+- **On Primary Container (`#004b1e`)**: Text on green buttons
+- **Background (`#f9f9fa`)**: Off-white page background
+- **Surface Container Lowest (`#ffffff`)**: White card backgrounds
+- **Surface (`#f4f4f5`)**: Card/input bg to differentiate from page bg
+- **On Surface (`#1a1c1d`)**: Primary text color
+- **On Surface Variant (`#3d4a3d`)**: Secondary text
+- **Tertiary (`#6d3bd7`)**: Violet for secondary data viz / AI insights
+- **Outline (`#6d7b6c`)**: Borders
+- **Outline Variant (`#bccbb9`)**: Subtle borders
+
+### Typography
+- Font: **Plus Jakarta Sans** (all levels)
+- `display`: 40px/48px, 700, -0.02em spacing
+- `h1` (headline-lg): 32px/40px, 700, -0.02em spacing
+- `h1Mobile` (headline-lg-mobile): 24px/32px, 700
+- `h2` (headline-md): 20px/28px, 600
+- `body` (body-md): 16px/24px, 400
+- `bodyLg` (body-lg): 18px/28px, 400
+- `labelLg` (label-lg): 14px/20px, 600, 0.01em spacing
+- `labelSm` (label-sm): 12px/16px, 500
+
+### Spacing (8px unit system)
+- `containerMargin`: 20px (horizontal page padding)
+- `stackSm`: 8px
+- `stackMd` / `gutter`: 16px
+- `stackLg`: 24px
+- Standard padding: 20px horizontal, 40px bottom on footer
+
+### Radius
+- Buttons/Cards: `lg` (12px)
+- Large containers: `xxl` (24px)
+- Full pill: `full` (9999px)
+
+### Shadows
+- Card shadow: `shadowColor: '#0F172A', shadowOffset: {y:4}, shadowOpacity: 0.05, shadowRadius: 20, elevation: 2`
+- Cards use `borderWidth: 1, borderColor: Colors.outlineVariant` for separation
+
+### Buttons
+- Primary: `primaryContainer` bg (`#22c55e`), `onPrimaryContainer` text (`#004b1e`), `borderRadius: lg` (12px)
+- Ghost: transparent, `onSurfaceVariant` text
+- Full width, 16px vertical padding, soft shadow
+
+### Glassmorphism Chips (Onboarding)
+- Background: `rgba(255,255,255,0.85)`
+- Border: `rgba(255,255,255,0.2)`
+- Card shadow, border radius `lg` (12px)
+
+### Progress Dots (Onboarding)
+- Active: `width: 32, height: 6, bg: primaryContainer, borderRadius: 3`
+- Inactive: `width: 8, height: 8, bg: outlineVariant, borderRadius: 4`
+
+---
+
+## Architecture
+
+### Tech Stack
+- **Framework**: Expo SDK 54
+- **Navigation**: expo-router (file-based routing)
+- **Animations**: react-native-reanimated
+- **Icons**: lucide-react-native
+- **SVG**: react-native-svg
+- **Language**: TypeScript (strict mode)
+- **Path alias**: `@/*` maps to project root
+
+### Directory Structure
+```
+nutri-ai/
+├── app/
+│   ├── _layout.tsx          # Root layout (Stack navigator)
+│   ├── (onboarding)/
+│   │   ├── _layout.tsx       # Onboarding stack
+│   │   ├── index.tsx         # Redirects to /splash
+│   │   ├── splash.tsx
+│   │   ├── onboarding-1.tsx
+│   │   ├── onboarding-2.tsx
+│   │   └── onboarding-3.tsx
+│   └── (main)/               # Not yet built
+├── components/
+│   ├── NutriButton.tsx
+│   ├── NutriCard.tsx
+│   ├── NutriInput.tsx
+│   ├── ScreenHeader.tsx
+│   ├── CalorieRing.tsx
+│   ├── MacroBar.tsx
+│   ├── MealCard.tsx
+│   ├── SkeletonLoader.tsx
+│   └── EmptyState.tsx
+├── constants/
+│   └── theme.ts              # Colors, Typography, Spacing, Radius, shadow
+├── assets/
+│   └── designs/              # Reference design files (HTML, MD, PNG)
+└── README.md
+```
+
+### Navigation Flow (Current)
+```
+App Start
+  └─> (onboarding) stack
+       ├─ splash (auto-redirect 2.5s)
+       ├─ onboarding-1 (Next → onboarding-2, Skip → onboarding-3)
+       ├─ onboarding-2 (Next → onboarding-3, Skip → onboarding-3)
+       └─ onboarding-3 (Get Started → TBD)
+      [Future: sign-up, login, goal-selection, body-info, activity-level, summary]
+      [Future: redirect to (main) tabs]
+```
+
+---
+
+## Key Design Decisions
+1. Images use remote URLs (Unsplash) for mock data — swap later
+2. All data is hardcoded/mock — API integration comes after UI is complete
+3. Use `router.push()` for forward navigation, `router.replace()` for flow-complete redirects
+4. Typed routes disabled in app.json (route strings used directly)
+
+---
+
+## How to Run
+```bash
+npm start          # Start Expo dev server
+npm run android    # Start with Android emulator
+npm run ios        # Start with iOS simulator
+npm run web        # Start with web browser
+npm run lint       # Run ESLint
+```
+
+---
+
+## Design Files Reference
+Designs are stored in `assets/designs/` with the following per-screen structure:
+- `code.html` — HTML/Tailwind implementation
+- `DESIGN.md` — Design spec and brand guide
+- `screen.png` — Screenshot of the design

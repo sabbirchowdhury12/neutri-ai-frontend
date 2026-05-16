@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     marginLeft: -8,
   },
   title: {
-    ...Typography.h3,
+    ...Typography.h1Mobile,
     color: Colors.text,
     textAlign: 'center',
     flex: 1,

@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   },
   track: {
     height: 8,
-    backgroundColor: Colors.surfaceAlt,
+    backgroundColor: Colors.surfaceContainerHighest,
     borderRadius: Radius.full,
     overflow: 'hidden',
   },
