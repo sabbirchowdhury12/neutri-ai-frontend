@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e2e2e3",
+                        "surface-container": "#eeeeef",
+                        "surface-variant": "#e2e2e3",
+                        "on-primary-container": "#004b1e",
+                        "tertiary": "#6d3bd7",
+                        "surface": "#f9f9fa",
+                        "inverse-primary": "#4ae176",
+                        "on-background": "#1a1c1d",
+                        "background": "#f9f9fa",
+                        "surface-container-low": "#f3f3f4",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#3d4a3d",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#22c55e",
+                        "primary": "#006e2f",
+                        "on-surface": "#1a1c1d",
+                        "outline": "#6d7b6c",
+                        "outline-variant": "#bccbb9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "container-margin": "20px",
+                        "stack-md": "16px",
+                        "gutter": "16px",
+                        "unit": "8px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "label-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky z-50 bg-background flex items-center justify-between px-container-margin py-stack-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional studio portrait of a young adult with a friendly expression, set against a clean, neutral background. The lighting is soft and even, typical of high-end corporate photography. The image follows a modern, bright light-mode aesthetic with natural skin tones and a focused, clean composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgRMSm4iU16X88TrH574My3s3AddtSdJxbP0Bhm9kt1J7BYQuZt0QSjZQhwYCSHrm_gRG6lcP8h9_KcDJ4Yu5TgJTc3-pGW57Wcx9RCxH4-roiI6NwclaGXRXtAz3z4GYUsV_xAG6G1U-e5ku5V16uYWNHrIjN7ngNvgudvFS0w7Kj4Nf6UHU4EkrvHSvaGRVC76y0LXkmlpETaRjgimMVXz4EY7NTXRV9dZi5HqsM5eAZvzl6-A6I0mQgmH7xqTXeB-rK_poOGypY"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">VitalTrack</h1>
+</div>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container-low transition-colors rounded-full">
+            notifications
+        </button>
+</header>
+<main class="px-container-margin pt-stack-md flex flex-col gap-stack-lg">
+<!-- Calorie Summary Hero -->
+<section class="w-full bg-surface-container-lowest rounded-xl p-stack-md shadow-[0_4px_20px_0px_rgba(15,23,42,0.05)] border border-outline-variant/30 overflow-hidden relative">
+<div class="flex justify-between items-center mb-stack-sm">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Daily Balance</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">600 kcal remaining today</h2>
+</div>
+<div class="w-12 h-12 flex items-center justify-center bg-primary-container/20 text-primary rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="w-2/3 h-full bg-primary-container rounded-full"></div>
+</div>
+</section>
+<!-- AI Filters Bento Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-lowest p-stack-md rounded-xl border border-outline-variant/20 flex flex-col gap-stack-sm">
+<label class="font-label-lg text-label-lg text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+                    Dietary Preference
+                </label>
+<div class="flex gap-2">
+<button class="flex-1 py-2 px-4 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-center">Veg</button>
+<button class="flex-1 py-2 px-4 rounded-lg bg-surface-container-low text-on-surface-variant font-label-lg text-center hover:bg-surface-container transition-colors">Non-Veg</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-stack-md rounded-xl border border-outline-variant/20 flex flex-col gap-stack-sm">
+<label class="font-label-lg text-label-lg text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">public</span>
+                    Cuisine
+                </label>
+<select class="w-full bg-surface-container-low border-none rounded-lg font-body-md text-on-surface py-2 px-3 focus:ring-2 focus:ring-primary-container">
+<option>Any</option>
+<option>Bangladeshi</option>
+<option>Indian</option>
+</select>
+</div>
+</section>
+<!-- Primary Action -->
+<button class="w-full bg-primary-container text-on-primary-container py-4 rounded-xl font-headline-md text-headline-md shadow-[0_4px_20px_0px_rgba(34,197,94,0.15)] active:scale-95 transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">auto_awesome</span>
+            Suggest Meals
+        </button>
+<!-- AI Response Header -->
+<div class="flex flex-col gap-stack-sm">
+<div class="flex items-center gap-3">
+<div class="bg-tertiary-container/30 p-2 rounded-lg">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Based on your goals, I suggest...</p>
+</div>
+</div>
+<!-- Meal List -->
+<section class="flex flex-col gap-gutter">
+<!-- Meal Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/20 shadow-[0_4px_20px_0px_rgba(15,23,42,0.05)] flex">
+<div class="w-32 h-32 flex-shrink-0">
+<img alt="Roti and Veg" class="w-full h-full object-cover" data-alt="A top-down vibrant culinary photograph of traditional Indian mixed vegetable curry served with soft whole wheat roti. The dish is presented in a clean white ceramic bowl on a light wooden table, with fresh green herbs sprinkled on top. The lighting is soft and natural, emphasizing the rich textures and healthy, wholesome ingredients of the meal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG_6NqlnN0bo6qEJS8VGEm_Jnp4qu6lZ8dYsqtBZgLPafQe-1hUjL4NkiyDp1Evo8wbknji7iQmvzf85lRp9SbphO6ehhT8SRsRgMFpB9nmSackKWumlkC56AyPksGZipx4mHiKUcm3l_b5st5Avj3THxCqB5uk9JtPUEFhNuNlGf6r3VVQkq7qp-3aQGgJv5YHPXzCofUMgBJ5k-CeaW6BRfbxoeuJze49J-nQ38GFeWRYfENg9d2AMMYFj3chMNHqFDbo4QdECYK"/>
+</div>
+<div class="p-stack-md flex flex-col justify-center gap-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Roti with Mixed Vegetable Curry</h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-primary-container/10 text-primary font-label-sm text-label-sm">280 kcal</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">• Low Fat</span>
+</div>
+</div>
+</div>
+<!-- Meal Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/20 shadow-[0_4px_20px_0px_rgba(15,23,42,0.05)] flex">
+<div class="w-32 h-32 flex-shrink-0">
+<img alt="Chicken Salad" class="w-full h-full object-cover" data-alt="A gourmet close-up of a fresh grilled chicken salad featuring juicy sliced chicken breast, crisp baby spinach leaves, cherry tomatoes, and cucumber. The salad is drizzled with a light vinaigrette and served in a minimalist gray bowl. The aesthetic is bright, high-key, and emphasizes biological vitality and fresh nutritional quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL4UVfclOyVyowc5k4mgjPPpJuZMntqp-69R3IHG23aFWj67kG35gefCgWTvvz-qIuT_bkDufuqwlaN-yIjjGgDFBGRdU3jTG6KubVrFEno311KQ75Rt9pbhoAD5MMg_hHUz6SgYFLziuQf5MwIetVz-BF1y28ntWjEJMxHKybI8HgM1BWrSZnLmZ_3YvAU636LdilIEYEoP11eMVv-e-yuDXxs_v_yEqpzbPfgS1M1V07OMKbiOBxY_gxcU8m1LYbX15e7_2qtz2w"/>
+</div>
+<div class="p-stack-md flex flex-col justify-center gap-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Grilled Chicken Salad</h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-primary-container/10 text-primary font-label-sm text-label-sm">320 kcal</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">• High Protein</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-lowest shadow-[0_-4px_20px_0px_rgba(15,23,42,0.05)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-sm text-label-sm">Log</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm">AI</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-sm text-label-sm">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

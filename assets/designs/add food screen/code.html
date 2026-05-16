@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e2e2e3",
+                        "surface-container": "#eeeeef",
+                        "surface-variant": "#e2e2e3",
+                        "on-primary-container": "#004b1e",
+                        "tertiary": "#6d3bd7",
+                        "surface": "#f9f9fa",
+                        "inverse-primary": "#4ae176",
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "background": "#f9f9fa",
+                        "outline-variant": "#bccbb9",
+                        "surface-container-low": "#f3f3f4",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#1a1c1d",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "outline": "#6d7b6c",
+                        "surface-tint": "#006e2f",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#22c55e",
+                        "tertiary-container": "#b89cff",
+                        "primary-fixed": "#6bff8f",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#dadadb",
+                        "secondary": "#565e74",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f9f9fa",
+                        "secondary-container": "#dae2fd",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-surface": "#1a1c1d",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-primary-fixed": "#002109",
+                        "on-tertiary-fixed": "#23005c",
+                        "secondary-fixed": "#dae2fd",
+                        "on-primary-fixed-variant": "#005321",
+                        "primary": "#006e2f",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#e9ddff",
+                        "on-tertiary-container": "#4e02b8",
+                        "inverse-on-surface": "#f0f1f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "container-margin": "20px",
+                        "stack-md": "16px",
+                        "gutter": "16px",
+                        "unit": "8px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky z-50 bg-background dark:bg-background flex items-center justify-between px-container-margin py-stack-sm h-16 shadow-none">
+<div class="flex items-center gap-4">
+<button aria-label="Go back" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile text-primary dark:text-primary-fixed-dim">Add Food</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-200" data-icon="notifications">notifications</button>
+</div>
+</header>
+<main class="px-container-margin py-stack-md max-w-xl mx-auto space-y-stack-lg">
+<!-- AI Scanner Action -->
+<section>
+<button class="w-full h-32 rounded-xl border-2 border-dashed border-outline-variant bg-surface-container-lowest flex flex-col items-center justify-center gap-2 hover:bg-surface-container-low transition-all active:scale-[0.98] group">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface-variant">Scan Food Photo</span>
+</button>
+</section>
+<!-- Input Section -->
+<section class="space-y-stack-md">
+<div class="grid grid-cols-1 gap-4">
+<!-- Food Name -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant px-1">Food Name</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low border-none focus:ring-2 focus:ring-primary-container focus:bg-surface-container-lowest transition-all font-body-md text-body-md" placeholder="e.g., Chicken Biriyani" type="text" value="Chicken Biriyani"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Serving Size -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant px-1">Serving Size</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low border-none focus:ring-2 focus:ring-primary-container focus:bg-surface-container-lowest transition-all font-body-md text-body-md" placeholder="e.g., Plate" type="text" value="Plate"/>
+</div>
+<!-- Quantity -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant px-1">Quantity</label>
+<input class="w-full px-4 py-3 rounded-lg bg-surface-container-low border-none focus:ring-2 focus:ring-primary-container focus:bg-surface-container-lowest transition-all font-body-md text-body-md" placeholder="1" type="number" value="1"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Nutrition Facts Preview -->
+<section class="space-y-stack-sm">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant px-1">Nutrition Facts</h2>
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-[0_4px_20px_0px_rgba(15,23,42,0.05)] border border-surface-container-highest">
+<div class="flex items-center justify-between mb-stack-md">
+<div class="flex flex-col">
+<span class="font-display text-headline-lg text-on-surface">540</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Calories</span>
+</div>
+<div class="w-16 h-16 rounded-full border-4 border-surface-container-low flex items-center justify-center relative">
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle class="text-primary-container" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175" stroke-dashoffset="44" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="font-label-sm text-label-sm text-on-surface">75%</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 border-t border-surface-container-highest pt-stack-md">
+<div class="text-center">
+<p class="font-headline-md text-headline-md-mobile text-on-surface">25g</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Protein</p>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-tertiary-container w-[60%] rounded-full"></div>
+</div>
+</div>
+<div class="text-center border-x border-surface-container-highest px-2">
+<p class="font-headline-md text-headline-md-mobile text-on-surface">65g</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Carbs</p>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-secondary-container w-[80%] rounded-full"></div>
+</div>
+</div>
+<div class="text-center">
+<p class="font-headline-md text-headline-md-mobile text-on-surface">18g</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Fat</p>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-outline-variant w-[40%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Decorative Context Image -->
+<div class="w-full rounded-xl overflow-hidden h-40 relative">
+<img alt="Healthy chicken and vegetable plate" class="w-full h-full object-cover" data-alt="A top-down professional food photography shot of a gourmet chicken biriyani dish served on a minimalist white ceramic plate. The scene is set in a bright, airy modern kitchen with soft natural sunlight streaming in, creating a clean light-mode aesthetic. The dish is garnished with fresh green herbs that pop against the warm golden rice, maintaining the digital wellness and health-focused atmosphere of the UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuFmwlEhUUJSAZWmwgl5eX9CdXn9PY-4SMjvzs1nohoH8o1UqBvuRWaOeJBYQpN88nVY-2GF9oOS-ApAyEjD_zD8_stTMDhZOG1FuM_X6xx4dCxAlt7NM9btQYSzuEYJtZjIe02V4KEHt2J-YsVPBl6yX7TzrqAse2MMdMrVcpg7besgk7XM3EFylGA4vg3-3rdkKLNhE7g71BzLHu5F6Ck7jq4-blaHSBINNkr6ad0xbc_uL9prGmG1zZs8PXolOAnwmiDFX7mpGM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<!-- Primary Action -->
+<div class="pt-stack-md">
+<button class="w-full bg-primary-container text-on-primary-container font-label-lg text-label-lg py-4 rounded-xl shadow-lg active:scale-95 transition-transform duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_circle</span>
+                Add to Log
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-lowest dark:bg-surface-container-lowest shadow-[0_-4px_20px_0px_rgba(15,23,42,0.05)] rounded-t-xl z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-on-primary-fixed-variant text-on-primary-container dark:text-primary-fixed-dim rounded-xl px-3 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-label-sm text-label-sm">Log</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-sm text-label-sm">AI</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-sm text-label-sm">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

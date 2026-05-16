@@ -53,10 +53,29 @@ splash → onboarding-1 → onboarding-2 → onboarding-3 → sign-up → login 
                                               goal-selection → body-info → activity-level → summary → (main)
 ```
 
+#### Main App Screens Built
+
+| Screen | File | Features |
+|--------|------|----------|
+| Home Dashboard | `(main)/index.tsx` | Calorie ring, macro bars (protein/carbs/fat), water tracker, today's meals list, NutriAI insight tip, avatar header |
+| Food Log | `(main)/food-log.tsx` | Daily date header, total nutrition summary (cal/protein/carbs/fat), SectionList grouped by meal type (Breakfast/Lunch/Dinner/Snacks), FAB to add food, scan button |
+| Add Food | `(main)/add-food.tsx` | Search bar with clear, 10 recent foods with serving sizes & macros, select-to-add flow, scan shortcut |
+| Food Camera Scanner | `(main)/scan.tsx` | Camera viewfinder with scan frame corners, "Ready to Scan" state, mock 2s scan with result card (name, serving, macros, 94% confidence), scan again + log actions |
+| AI Meal Suggester | `(main)/ai-suggest.tsx` | Chat UI with AI avatar, quick prompt chips, contextual AI responses with suggestion cards (3 per query), "Add to Log" buttons, mock responses for protein/dinner/breakfast/snack/meal-prep queries |
+| Progress | `(main)/progress.tsx` | Placeholder screen |
+| Profile | `(main)/profile.tsx` | Placeholder screen |
+
+#### Navigation Flow (Main)
+```
+Bottom Tabs: Home | Log | AI | Progress | Profile
+  - Log tab: Food Log → Add Food (push) → Scanner (push)
+  - AI tab: AI Meal Suggester (chat interface)
+```
+
 #### Pending
-- Main app tabs (Home, Log, AI, Progress, Profile)
-- All main app screens (dashboard, food log, add food, scanner, AI meal suggester, AI chat, meal plan, progress, water tracker, streaks, subscription, profile, settings)
 - API integration (all data is mock/demo currently)
+- Progress and Profile screens (placeholders)
+- Deeper screens (AI chat detail, meal plan, water tracker, streaks, subscription, settings)
 
 ---
 
@@ -140,8 +159,22 @@ nutri-ai/
 │   │   ├── splash.tsx
 │   │   ├── onboarding-1.tsx
 │   │   ├── onboarding-2.tsx
-│   │   └── onboarding-3.tsx
-│   └── (main)/               # Not yet built
+│   │   ├── onboarding-3.tsx
+│   │   ├── sign-up.tsx
+│   │   ├── login.tsx
+│   │   ├── goal-selection.tsx
+│   │   ├── body-info.tsx
+│   │   ├── activity-level.tsx
+│   │   └── summary.tsx
+│   └── (main)/               # Main app tabs
+│       ├── _layout.tsx       # Tab navigator (Home, Log, AI, Progress, Profile)
+│       ├── index.tsx         # Home Dashboard (calorie ring, macros, meals)
+│       ├── food-log.tsx      # Food Log (daily meals grouped by type)
+│       ├── add-food.tsx      # Add Food (search + select)
+│       ├── scan.tsx          # Food Camera Scanner (mock scan)
+│       ├── ai-suggest.tsx    # AI Meal Suggester (chat interface)
+│       ├── progress.tsx      # Progress (placeholder)
+│       └── profile.tsx       # Profile (placeholder)
 ├── components/
 │   ├── NutriButton.tsx
 │   ├── NutriCard.tsx
@@ -159,16 +192,27 @@ nutri-ai/
 └── README.md
 ```
 
-### Navigation Flow (Current)
+### Navigation Flow
 ```
 App Start
   └─> (onboarding) stack
        ├─ splash (auto-redirect 2.5s)
-       ├─ onboarding-1 (Next → onboarding-2, Skip → onboarding-3)
-       ├─ onboarding-2 (Next → onboarding-3, Skip → onboarding-3)
-       └─ onboarding-3 (Get Started → TBD)
-      [Future: sign-up, login, goal-selection, body-info, activity-level, summary]
-      [Future: redirect to (main) tabs]
+       ├─ onboarding-1 (Next → 2, Skip → 3)
+       ├─ onboarding-2 (Next → 3, Skip → 3)
+       ├─ onboarding-3 (Get Started → sign-up)
+       ├─ sign-up (Log in → login)
+       ├─ login (Sign Up → sign-up)
+       ├─ goal-selection (Next → body-info)
+       ├─ body-info (Next → activity-level)
+       ├─ activity-level (Next → summary)
+       └─ summary (Let's Start → (main))
+
+  └─> (main) tabs
+       ├─ Home (index)        — Dashboard with calorie ring, macros, meals
+       ├─ Log (food-log)      — Food Log → Add Food → Scanner
+       ├─ AI (ai-suggest)     — AI Meal Suggester chat
+       ├─ Progress (progress) — Placeholder
+       └─ Profile (profile)   — Placeholder
 ```
 
 ---
